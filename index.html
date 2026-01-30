@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR Slipper Shop | Premium Footwear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            color: #4a6cf7;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .logo-text span {
+            color: #4a6cf7;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #4a6cf7;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #4a6cf7;
+            color: white;
+            font-size: 12px;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4a6cf7;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #3a5ce5;
+            transform: translateY(-3px);
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 36px;
+            color: #333;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            background-color: #f0f7ff;
+            color: #4a6cf7;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4a6cf7;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .color-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #eee;
+        }
+
+        .color-circle.black { background-color: #000; }
+        .color-circle.white { background-color: #fff; border: 1px solid #ddd; }
+        .color-circle.gray { background-color: #808080; }
+        .color-circle.green { background-color: #4CAF50; }
+        .color-circle.blue { background-color: #2196F3; }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #4a6cf7;
+        }
+
+        /* Brand Showcase */
+        .brands {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a6cf7;
+            padding: 10px 20px;
+            border: 2px solid #e3f2fd;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .brand-logo:hover {
+            background-color: #e3f2fd;
+            transform: translateY(-5px);
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            background-color: #4a6cf7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(74, 108, 247, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-toggle i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-header {
+            background-color: #4a6cf7;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            background-color: #f1f1f1;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background-color: #4a6cf7;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            background-color: #4a6cf7;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            background-color: #3a5ce5;
+        }
+
+        /* Order Confirmation */
+        .order-confirmation {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confirmation-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .confirmation-box i {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-box h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .confirmation-box p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin: 60px 0;
+            gap: 20px;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature i {
+            font-size: 40px;
+            color: #4a6cf7;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #4a6cf7;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #4a6cf7;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                height: 450px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+            
+            .chatbot-window {
+                width: 280px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-shoe-prints logo-icon"></i>
+                <div class="logo-text">SR <span>Slippers</span></div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#brands">Brands</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a href="#" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Step Into Comfort with SR Slippers</h1>
+            <p>Discover premium quality slippers from top brands like VKC, Bata, Walk Karo, Adidas, Puma, and Paragon. Perfect comfort for your feet at amazing prices!</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Brand Showcase -->
+    <section id="brands">
+        <div class="container">
+            <h2 class="section-title">Our Featured Brands</h2>
+            <div class="brands">
+                <div class="brand-logo">VKC</div>
+                <div class="brand-logo">BATA</div>
+                <div class="brand-logo">WALK KARO</div>
+                <div class="brand-logo">ADIDAS</div>
+                <div class="brand-logo">PUMA</div>
+                <div class="brand-logo">PARAGON</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Popular Slippers</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="VKC Slippers" class="product-img">
+                    <div class="product-info">
+                        <span class="brand-tag">VKC</span>
+                        <h3 class="product-title">VKC Comfort Plus</h3>
+                        <p class="product-price">₹399</p>
+                        <div class="color-options">
+                            <div class="color-circle black" title="Black"></div>
+                            <div class="color-circle white" title="White"></div>
+                            <div class="color-circle gray" title="Gray"></div>
+                            <div class="color-circle green" title="Green"></div>
+                            <div class="color-circle blue" title="Blue"></div>
+                        </div>
+                        <p class="product-description">Premium quality slippers with memory foam insole for all-day comfort.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Bata Slippers" class="product-img">
+                    <div class="product-info">
+                        <span class="brand-tag">BATA</span>
+                        <h3 class="product-title">Bata Home Comfort</h3>
+                        <p class="product-price">₹499</p>
+                        <div class="color-options">
+                            <div class="color-circle black" title="Black"></div>
+                            <div class="color-circle white" title="White"></div>
+                            <div class="color-circle gray" title="Gray"></div>
+                        </div>
+                        <p class="product-description">Soft, durable slippers perfect for indoor use with anti-slip sole.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1603487742131-4160ec999306?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Walk Karo Slippers" class="product-img">
+                    <div class="product-info">
+                        <span class="brand-tag">WALK KARO</span>
+                        <h3 class="product-title">Walk Karo Outdoor</h3>
+                        <p class="product-price">₹599</p>
+                        <div class="color-options">
+                            <div class="color-circle black" title="Black"></div>
+                            <div class="color-circle blue" title="Blue"></div>
+                            <div class="color-circle green" title="Green"></div>
+                        </div>
+                        <p class="product-description">Durable outdoor slippers with rugged sole for maximum grip and comfort.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1595871468865-28c6c7d3d6c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Adidas Slippers" class="product-img">
+                    <div class="product-info">
+                        <span class="brand-tag">ADIDAS</span>
+                        <h3 class="product-title">Adidas Sport Slide</h3>
+                        <p class="product-price">₹899</p>
+                        <div class="color-options">
+                            <div class="color-circle black" title="Black"></div>
+                            <div class="color-circle white" title="White"></div>
+                            <div class="color-circle blue" title="Blue"></div>
+                        </div>
+                        <p class="product-description">Sporty slippers with cushioned footbed and iconic Adidas style.</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Confirmation Modal -->
+    <div class="order-confirmation" id="orderConfirmation">
+        <div class="confirmation-box">
+            <i class="fas fa-check-circle"></i>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for placing your order 🥰</p>
+            <p>Your black VKC slippers will be delivered within 3-5 business days.</p>
+            <button class="btn" id="closeConfirmation">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>SR Slippers Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    hi! Welcome to my SR slipper shop 🥰
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message here...">
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose SR Slippers?</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-tags"></i>
+                    <h3>Best Prices</h3>
+                    <p>Starting from just ₹399 for premium quality slippers.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Free Shipping</h3>
+                    <p>Enjoy free shipping on all orders over ₹999.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo-alt"></i>
+                    <h3>Easy Returns</h3>
+                    <p>30-day return policy on all unworn slippers.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-palette"></i>
+                    <h3>Multiple Colors</h3>
+                    <p>Available in black, white, gray, green, and blue.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>SR Slippers</h3>
+                    <p>Your trusted destination for premium quality slippers from top brands at affordable prices.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#brands">Brands</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Comfort Street, Footwear City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@srslippers.com</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Brands We Offer</h3>
+                    <ul>
+                        <li>VKC</li>
+                        <li>Bata</li>
+                        <li>Walk Karo</li>
+                        <li>Adidas</li>
+                        <li>Puma</li>
+                        <li>Paragon</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 SR Slipper Shop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('nav ul');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const orderConfirmation = document.getElementById('orderConfirmation');
+        const closeConfirmation = document.getElementById('closeConfirmation');
+
+        // Conversation flow tracker
+        let conversationState = 'welcome'; // welcome, brandAsked, vkcPriceAsked, colorAsked, blackSelected
+        let selectedBrand = '';
+        let selectedColor = '';
+
+        // Toggle chatbot window
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+            if (chatbotWindow.style.display === 'flex') {
+                chatbotInput.focus();
+            }
+        });
+
+        // Close chatbot window
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.style.display = 'none';
+        });
+
+        // Close order confirmation
+        closeConfirmation.addEventListener('click', () => {
+            orderConfirmation.style.display = 'none';
+        });
+
+        // Send message function
+        function sendMessage() {
+            const userMessage = chatbotInput.value.trim();
+            if (userMessage === '') return;
+            
+            // Add user message to chat
+            addMessage(userMessage, 'user');
+            
+            // Clear input
+            chatbotInput.value = '';
+            
+            // Process user message and get bot response
+            setTimeout(() => {
+                processUserMessage(userMessage.toLowerCase());
+            }, 500);
+        }
+
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender === 'user' ? 'user-message' : 'bot-message');
+            messageElement.textContent = text;
+            chatbotMessages.appendChild(messageElement);
+            
+            // Scroll to bottom
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // Process user message based on conversation state
+        function processUserMessage(message) {
+            switch(conversationState) {
+                case 'welcome':
+                    if (message.includes('hi') || message.includes('hello') || message.includes('hey')) {
+                        addMessage("hai🥰", 'bot');
+                        addMessage("brand name of slippers are available", 'bot');
+                        conversationState = 'brandAsked';
+                    } else {
+                        addMessage("Hello! Type 'hi' to start chatting with me!", 'bot');
+                    }
+                    break;
+                    
+                case 'brandAsked':
+                    if (message.includes('brand') || message.includes('available') || message.includes('name')) {
+                        addMessage("vkc, bata, walk karo, adidas, puma, paragon", 'bot');
+                        conversationState = 'brandsListed';
+                    } else {
+                        addMessage("We have vkc, bata, walk karo, adidas, puma, paragon brands available. Which one are you interested in?", 'bot');
+                        conversationState = 'brandsListed';
+                    }
+                    break;
+                    
+                case 'brandsListed':
+                    if (message.includes('vkc')) {
+                        selectedBrand = 'vkc';
+                        addMessage("vkc what price of foot are available", 'bot');
+                        conversationState = 'vkcPriceAsked';
+                    } else if (message.includes('bata') || message.includes('walk') || message.includes('adidas') || message.includes('puma') || message.includes('paragon')) {
+                        selectedBrand = message;
+                        addMessage(`Great choice! ${selectedBrand.toUpperCase()} slippers start from ₹499. Would you like to know about colors?`, 'bot');
+                        conversationState = 'otherBrandSelected';
+                    } else {
+                        addMessage("Please choose from vkc, bata, walk karo, adidas, puma, or paragon", 'bot');
+                    }
+                    break;
+                    
+                case 'vkcPriceAsked':
+                    if (message.includes('price') || message.includes('cost') || message.includes('rate')) {
+                        addMessage("starting rate 399", 'bot');
+                        addMessage("colour of slippers", 'bot');
+                        conversationState = 'colorAsked';
+                    } else {
+                        addMessage("VKC slippers start from ₹399. Would you like to know about colors?", 'bot');
+                        conversationState = 'colorAsked';
+                    }
+                    break;
+                    
+                case 'colorAsked':
+                    if (message.includes('color') || message.includes('colour') || message.includes('colors')) {
+                        addMessage("black, white, gray, green, blue", 'bot');
+                        conversationState = 'colorsListed';
+                    } else {
+                        addMessage("We have black, white, gray, green, blue colors available. Which color do you prefer?", 'bot');
+                        conversationState = 'colorsListed';
+                    }
+                    break;
+                    
+                case 'colorsListed':
+                    if (message.includes('black')) {
+                        selectedColor = 'black';
+                        addMessage("black colour", 'bot');
+                        addMessage("ok confirm order", 'bot');
+                        addMessage("Thank you for placing order 🥰", 'bot');
+                        
+                        // Show order confirmation
+                        setTimeout(() => {
+                            orderConfirmation.style.display = 'flex';
+                        }, 1000);
+                        
+                        // Reset conversation
+                        setTimeout(() => {
+                            conversationState = 'welcome';
+                            addMessage("hi! Welcome to my SR slipper shop 🥰", 'bot');
+                        }, 3000);
+                    } else if (message.includes('white') || message.includes('gray') || message.includes('green') || message.includes('blue')) {
+                        selectedColor = message;
+                        addMessage(`Great! ${selectedColor} color is available. Would you like to confirm your order for ${selectedBrand.toUpperCase()} ${selectedColor} slippers?`, 'bot');
+                        conversationState = 'confirmOrder';
+                    } else {
+                        addMessage("Please choose from black, white, gray, green, or blue", 'bot');
+                    }
+                    break;
+                    
+                case 'confirmOrder':
+                    if (message.includes('yes') || message.includes('confirm') || message.includes('ok')) {
+                        addMessage("Thank you for placing order 🥰", 'bot');
+                        
+                        // Show order confirmation
+                        setTimeout(() => {
+                            orderConfirmation.style.display = 'flex';
+                        }, 1000);
+                        
+                        // Reset conversation
+                        setTimeout(() => {
+                            conversationState = 'welcome';
+                            addMessage("hi! Welcome to my SR slipper shop 🥰", 'bot');
+                        }, 3000);
+                    } else {
+                        addMessage("Order not confirmed. Would you like to choose a different color?", 'bot');
+                        conversationState = 'colorsListed';
+                    }
+                    break;
+                    
+                case 'otherBrandSelected':
+                    if (message.includes('color') || message.includes('colour') || message.includes('yes')) {
+                        addMessage("black, white, gray, green, blue", 'bot');
+                        conversationState = 'colorsListed';
+                    } else {
+                        addMessage(`Ok, ${selectedBrand.toUpperCase()} slippers are available in black, white, gray, green, blue. Which color would you like?`, 'bot');
+                        conversationState = 'colorsListed';
+                    }
+                    break;
+                    
+                default:
+                    addMessage("Hello! Type 'hi' to start shopping for slippers!", 'bot');
+                    conversationState = 'welcome';
+            }
+        }
+
+        // Send message on button click
+        chatbotSend.addEventListener('click', sendMessage);
+
+        // Send message on Enter key
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                const productName = productCard.querySelector('.product-title').textContent;
+                const productPrice = productCard.querySelector('.product-price').textContent;
+                const brand = productCard.querySelector('.brand-tag').textContent;
+                
+                // Update cart count
+                const cartCount = document.querySelector('.cart-count');
+                cartCount.textContent = parseInt(cartCount.textContent) + 1;
+                
+                // Show confirmation
+                alert(`Added ${brand} ${productName} (${productPrice}) to your cart!`);
+            });
+        });
+
+        // Color selection on product cards
+        document.querySelectorAll('.color-circle').forEach(circle => {
+            circle.addEventListener('click', function() {
+                const color = this.classList[1];
+                const productCard = this.closest('.product-card');
+                
+                // Remove active state from all colors in this card
+                productCard.querySelectorAll('.color-circle').forEach(c => {
+                    c.style.border = '2px solid #eee';
+                });
+                
+                // Add active state to selected color
+                this.style.border = '2px solid #4a6cf7';
+                
+                // Show confirmation
+                const productName = productCard.querySelector('.product-title').textContent;
+                alert(`Selected ${color} color for ${productName}`);
+            });
+        });
+    </script>
+</body>
+</html>
